@@ -1,0 +1,224 @@
+:root {
+  --bg: #eef5f7;
+  --bg-deep: #d9e8ec;
+  --surface: #ffffff;
+  --surface-soft: #f7fbfc;
+  --text: #15323b;
+  --muted: #647b84;
+  --primary: #087f8c;
+  --primary-dark: #075e68;
+  --primary-soft: #dff5f7;
+  --border: #d8e5e8;
+  --shadow: 0 24px 60px rgba(25, 63, 72, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(8, 127, 140, 0.14), transparent 34rem),
+    linear-gradient(135deg, var(--bg), var(--bg-deep));
+}
+
+.app-shell {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  border: 1px solid rgba(216, 229, 232, 0.8);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+h2 {
+  margin-bottom: 10px;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  letter-spacing: -0.03em;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(520px, 1.6fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.upload-card,
+.viewer-panel {
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.upload-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+  padding: 28px;
+}
+
+.upload-copy p:last-child {
+  margin-bottom: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.file-picker {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  padding: 18px;
+  margin-top: 32px;
+  border: 1px dashed rgba(8, 127, 140, 0.45);
+  border-radius: 22px;
+  color: var(--text);
+  background: var(--surface-soft);
+  cursor: pointer;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.file-picker:hover,
+.file-picker:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 14px 30px rgba(8, 127, 140, 0.12);
+  transform: translateY(-1px);
+}
+
+.file-picker__icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 58px;
+  height: 58px;
+  border-radius: 18px;
+  color: var(--primary-dark);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  background: var(--primary-soft);
+}
+
+.file-picker strong,
+.file-picker small {
+  display: block;
+}
+
+.file-picker strong {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.file-picker small {
+  color: var(--muted);
+}
+
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viewer-panel {
+  display: grid;
+  min-height: 520px;
+  padding: 28px;
+  background:
+    linear-gradient(rgba(8, 127, 140, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 127, 140, 0.04) 1px, transparent 1px),
+    var(--surface);
+  background-size: 34px 34px;
+}
+
+.viewer-placeholder {
+  display: grid;
+  place-items: center;
+  gap: 20px;
+  min-height: 100%;
+  border: 1px solid rgba(216, 229, 232, 0.9);
+  border-radius: 22px;
+  color: var(--muted);
+  text-align: center;
+  background: rgba(247, 251, 252, 0.72);
+}
+
+.viewer-placeholder p {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.placeholder-orbit {
+  width: 96px;
+  height: 96px;
+  border: 2px solid rgba(8, 127, 140, 0.18);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 16px rgba(8, 127, 140, 0.06);
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    width: min(100% - 32px, 760px);
+    padding-top: 20px;
+  }
+
+  .app-header {
+    padding: 24px;
+  }
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-card {
+    min-height: auto;
+  }
+
+  .viewer-panel {
+    min-height: 420px;
+  }
+}
