@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petri Dish Image Viewer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Scientific imaging dashboard</p>
+        <h1>Petri Dish Image Viewer</h1>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="upload-card" aria-labelledby="upload-title">
+        <div class="upload-copy">
+          <p class="eyebrow">Data input</p>
+          <h2 id="upload-title">Upload image archive</h2>
+          <p>Select a RAR file containing petri dish images to prepare the viewer workspace.</p>
+        </div>
+
+        <label class="file-picker" for="rar-upload">
+          <span class="file-picker__icon" aria-hidden="true">RAR</span>
+          <span>
+            <strong>Choose RAR file</strong>
+            <small id="file-name">No file selected</small>
+          </span>
+        </label>
+        <input id="rar-upload" name="rar-upload" type="file" accept=".rar,application/vnd.rar" aria-describedby="file-name">
+      </section>
+
+      <section class="viewer-panel" aria-label="Petri dish image viewer">
+        <div class="viewer-placeholder">
+          <div class="placeholder-orbit" aria-hidden="true"></div>
+          <p>Upload a RAR file to begin.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
